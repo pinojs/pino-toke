@@ -241,7 +241,7 @@ test(':req without header', function (t, end) {
 
 test(':res[<header>]', function (t, end) {
   const expected = 'application/json; charset=utf-8\n'
-  const logger = toke(':res[content-type]', through(function (line) {
+  const logger = toke(':res[Content-Type]', through(function (line) {
     t.assert.equal(line.toString(), expected)
     end()
   }))
